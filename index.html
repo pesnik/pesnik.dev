@@ -281,7 +281,7 @@ footer { padding: 3rem; border-top: 1px solid var(--border); display: flex; just
         <div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Bangladesh 🇧🇩"</span>,</div>
         <div>&nbsp;&nbsp;<span class="t-key">"email"</span>: <span class="t-str">"hi@pesnik.dev"</span>,</div>
         <div>&nbsp;&nbsp;<span class="t-key">"stack"</span>: [<span class="t-str">"Rust"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"TypeScript"</span>, <span class="t-str">"Zig"</span>, <span class="t-str">"Go"</span>],</div>
-        <div>&nbsp;&nbsp;<span class="t-key">"building"</span>: [<span class="t-str">"IT Toolkit"</span>, <span class="t-str">"superset-hetuengine-connector"</span>, <span class="t-str">"Fleet"</span>],</div>
+        <div>&nbsp;&nbsp;<span class="t-key">"building"</span>: [<span class="t-str">"Blink"</span>, <span class="t-str">"IT Toolkit"</span>, <span class="t-str">"superset-hetuengine-connector"</span>, <span class="t-str">"Fleet"</span>],</div>
         <div>&nbsp;&nbsp;<span class="t-key">"pypi"</span>: <span class="t-str">"pypi.org/user/pesnik"</span>,</div>
         <div>&nbsp;&nbsp;<span class="t-key">"huggingface"</span>: <span class="t-str">"huggingface.co/pesnik"</span>,</div>
         <div>&nbsp;&nbsp;<span class="t-key">"kaggle"</span>: <span class="t-str">"kaggle.com/pesnik"</span>,</div>
@@ -317,7 +317,21 @@ footer { padding: 3rem; border-top: 1px solid var(--border); display: flex; just
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="section-label">Open Source</div>
+  <div class="section-label">At Work</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-lang">Python / TypeScript</div>
+      <div class="project-name">Blink</div>
+      <p class="project-desc" style="max-width:720px;">An AI assistant for Banglalink's employees. It answers questions from company documents and shows its sources, and it creates and edits presentations, documents and spreadsheets.</p>
+      <div class="stack" style="margin-bottom:1rem;">
+        <span class="badge badge-py">Python</span>
+        <span class="badge badge-data">React</span>
+        <span class="badge badge-ai">RAG</span>
+      </div>
+      <span class="project-link" style="color:var(--muted);">internal · no public repo</span>
+    </div>
+  </div>
+  <div class="section-label" style="margin-top:4rem;">Open Source</div>
   <div class="projects-grid">
     <div class="project-card">
       <div class="project-lang">Rust</div>
@@ -487,7 +501,7 @@ Contact: hi@pesnik.dev | Site: pesnik.dev | LinkedIn: linkedin.com/in/pesnik | G
 
 Stack: Python, Java, TypeScript, Rust, Golang, SQL, Shell, Swift. Deep in: Tauri 2/Rust, Next.js 15, MCP, LLMs, Apache Airflow, Spark, Kubernetes.
 
-Current work at Banglalink: IPDR billions-of-rows ETL and near-real-time microbatch pipeline, Kafka + Apache Ignite streaming (Big Data team), Teradata→Huawei DWS Migration Hub (GenAI SQL translation), Apache Superset on Kubernetes (100+ users, solo DevOps), superset-hetuengine-connector (first-of-kind PyPI package), IT Toolkit enterprise AI agent desktop app (Tauri 2 + Rust + Next.js + MCP + browser/computer-use), RAG pipeline (LangChain, LlamaIndex), LLMOps monitoring (DAGnostics), Agent Sandbox, n8n self-hosted automation.
+Current work at Banglalink: Blink, the main project (an AI assistant for Banglalink's employees; it answers questions from company documents with sources, and creates and edits presentations, documents and spreadsheets; internal, no public repo; never guess more about it), IPDR billions-of-rows ETL and near-real-time microbatch pipeline, Kafka + Apache Ignite streaming (Big Data team), Teradata→Huawei DWS Migration Hub (GenAI SQL translation), Apache Superset on Kubernetes (100+ users, solo DevOps), superset-hetuengine-connector (first-of-kind PyPI package), IT Toolkit enterprise AI agent desktop app (Tauri 2 + Rust + Next.js + MCP + browser/computer-use), RAG pipeline (LangChain, LlamaIndex), LLMOps monitoring (DAGnostics), Agent Sandbox, n8n self-hosted automation.
 
 Open source: Fleet (Rust; tracks coding agents and their account limits across computers), 4 PyPI packages (superset-hetuengine-connector, dagsonar, dagnostics, tpt-builder), 200+ GitHub repos, fine-tuned LLM on HuggingFace (pesnik/pesnik 1B model + pesnik/pesnik-lora adapter), open PRs to Daytona and Excalidraw.
 
@@ -505,14 +519,14 @@ Respond in terminal style: concise, precise, occasionally witty. No markdown hea
 
   const CMDS = {
     whoami:            () => `<div style="color:var(--accent);">pesnik</div><div style="color:var(--muted);">Lead Engineer, Enterprise Data & AI · Banglalink Digital · Bangladesh</div><div style="color:var(--muted);margin-top:4px;"><a href="mailto:hi@pesnik.dev" style="color:#7eb8a8;">hi@pesnik.dev</a> · pesnik.dev</div>`,
-    'ls projects':     () => ['fleet','spotlight-search','superset-hetuengine-connector','superset-playground','advent-of-code-zig','morse-chat','gin-repertoire'].map(p => `<div style="color:#7eb8a8;">${p}/</div>`).join(''),
+    'ls projects':     () => ['blink','fleet','spotlight-search','superset-hetuengine-connector','superset-playground','advent-of-code-zig','morse-chat','gin-repertoire'].map(p => `<div style="color:#7eb8a8;">${p}/</div>`).join(''),
     'ls ventures':     () => ['plugnest','eker-bhitor-sob','it-toolkit'].map(p => `<div style="color:#7eb8a8;">${p}/</div>`).join(''),
     ls:                () => `<div style="color:var(--muted);">projects/&nbsp;&nbsp;ventures/&nbsp;&nbsp;whoami.json&nbsp;&nbsp;spirit_animal.txt&nbsp;&nbsp;contact.txt</div>`,
     pwd:               () => `<div>/home/pesnik</div>`,
     contact:           () => `<div><a href="mailto:hi@pesnik.dev" style="color:#7eb8a8;">hi@pesnik.dev</a></div><div style="color:var(--muted);margin-top:4px;"><a href="https://linkedin.com/in/pesnik" target="_blank" style="color:#7eb8a8;">linkedin.com/in/pesnik</a></div>`,
     'cat contact.txt': () => `<div><span class="t-key">email</span>    <a href="mailto:hi@pesnik.dev" style="color:#a8c47e;">hi@pesnik.dev</a></div><div><span class="t-key">linkedin</span> <a href="https://linkedin.com/in/pesnik" target="_blank" style="color:#a8c47e;">linkedin.com/in/pesnik</a></div><div><span class="t-key">github</span>   <a href="https://github.com/pesnik" target="_blank" style="color:#a8c47e;">github.com/pesnik</a></div><div><span class="t-key">pypi</span>     <a href="https://pypi.org/user/pesnik" target="_blank" style="color:#a8c47e;">pypi.org/user/pesnik</a></div><div><span class="t-key">hf</span>       <a href="https://huggingface.co/pesnik" target="_blank" style="color:#a8c47e;">huggingface.co/pesnik</a></div><div><span class="t-key">kaggle</span>   <a href="https://kaggle.com/pesnik" target="_blank" style="color:#a8c47e;">kaggle.com/pesnik</a></div><div><span class="t-key">orcid</span>    <a href="https://orcid.org/0009-0006-4082-5527" target="_blank" style="color:#a8c47e;">0009-0006-4082-5527</a></div>`,
     help:              () => `<div style="color:var(--accent);">built-in commands:</div><div style="color:var(--muted);">whoami · ls · ls projects · ls ventures · pwd · clear · help</div><div style="color:var(--muted);">cat whoami.json · cat spirit_animal.txt · cat contact.txt · contact</div><div style="margin-top:6px;color:var(--muted);">or type anything in plain English — the AI is live ↵</div>`,
-    'cat whoami.json': () => `<div class="t-comment">{</div><div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-str">"Lead Engineer, Enterprise Data & AI"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Bangladesh 🇧🇩"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"email"</span>: <span class="t-str">"hi@pesnik.dev"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"stack"</span>: [<span class="t-str">"Rust"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"TypeScript"</span>, <span class="t-str">"Zig"</span>, <span class="t-str">"Go"</span>],</div><div>&nbsp;&nbsp;<span class="t-key">"building"</span>: [<span class="t-str">"IT Toolkit"</span>, <span class="t-str">"superset-hetuengine-connector"</span>, <span class="t-str">"Fleet"</span>],</div><div>&nbsp;&nbsp;<span class="t-key">"pypi"</span>: <span class="t-str">"pypi.org/user/pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"huggingface"</span>: <span class="t-str">"huggingface.co/pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"kaggle"</span>: <span class="t-str">"kaggle.com/pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"orcid"</span>: <span class="t-str">"0009-0006-4082-5527"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"spirit_animal"</span>: <span class="t-str">"🦫 The Beaver"</span></div><div class="t-comment">}</div>`,
+    'cat whoami.json': () => `<div class="t-comment">{</div><div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-str">"Lead Engineer, Enterprise Data & AI"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Bangladesh 🇧🇩"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"email"</span>: <span class="t-str">"hi@pesnik.dev"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"stack"</span>: [<span class="t-str">"Rust"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"TypeScript"</span>, <span class="t-str">"Zig"</span>, <span class="t-str">"Go"</span>],</div><div>&nbsp;&nbsp;<span class="t-key">"building"</span>: [<span class="t-str">"Blink"</span>, <span class="t-str">"IT Toolkit"</span>, <span class="t-str">"superset-hetuengine-connector"</span>, <span class="t-str">"Fleet"</span>],</div><div>&nbsp;&nbsp;<span class="t-key">"pypi"</span>: <span class="t-str">"pypi.org/user/pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"huggingface"</span>: <span class="t-str">"huggingface.co/pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"kaggle"</span>: <span class="t-str">"kaggle.com/pesnik"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"orcid"</span>: <span class="t-str">"0009-0006-4082-5527"</span>,</div><div>&nbsp;&nbsp;<span class="t-key">"spirit_animal"</span>: <span class="t-str">"🦫 The Beaver"</span></div><div class="t-comment">}</div>`,
     'cat spirit_animal.txt': () => `<div>🦫 The Beaver</div><div style="color:var(--muted);">industrious · creative · ecosystem shaper · nature's architect</div><div style="color:var(--muted);font-style:italic;">একের ভিতর সব — everything within one</div>`,
   };
 

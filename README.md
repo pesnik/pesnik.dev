@@ -10,12 +10,13 @@ Features a terminal-themed interactive chat TUI that doubles as a portfolio brow
 - **Location**: Bangladesh 🇧🇩
 - **Spirit animal**: 🦫 The Beaver
 - **Stack**: Rust, Zig, Go, Python
-- **Building**: Fleet (tracks coding agents and their account limits)
+- **Building**: Blink (AI assistant for Banglalink's employees) and Fleet (tracks coding agents and their account limits)
 
 ## Projects
 
 | Project | Language | Description |
 |---------|----------|-------------|
+| Blink | Python/TypeScript | AI assistant for Banglalink's employees (internal, no public repo) |
 | Fleet | Rust | Tracks coding agents and their account limits |
 | Spotlight Search | Rust | Windows file/application launcher |
 | Superset Playground | Python/Docker/K8s | Apache Superset deep-dive |
@@ -35,7 +36,7 @@ The hero section features an interactive terminal. Type commands or ask anything
 ```
 ~ whoami           — identity
 ~ ls               — root directory
-~ ls projects      — open-source projects
+~ ls projects      — projects
 ~ ls ventures      — ventures
 ~ cat whoami.json  — identity as JSON
 ~ help             — all commands
