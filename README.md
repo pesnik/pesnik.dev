@@ -93,7 +93,7 @@ Training runs on Colab free T4 (~20 min, $0). Uses QLoRA (4-bit) with LoRA rank 
 
 ### Architecture change for custom model
 
-Point the `GATEWAY_URL` secret, and `CHAT_MODEL` in `worker.js`, at your HuggingFace Inference Endpoint running the fine-tuned model.
+Point the `GATEWAY_URL` secret, and `CHAT_MODELS` in `worker.js`, at your HuggingFace Inference Endpoint running the fine-tuned model.
 
 ## Deploy
 
