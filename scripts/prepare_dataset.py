@@ -17,7 +17,7 @@ IDENTITY = {
     "name": "Md. Rakibul Hasan",
     "handle": "pesnik",
     "location": "Bangladesh",
-    "email": "hello@pesnik.dev",
+    "email": "hi@pesnik.dev",
     "website": "pesnik.dev",
     "spirit_animal": "🦫 The Beaver",
     "spirit_desc": "industrious, creative, ecosystem shaper and nature's architect",

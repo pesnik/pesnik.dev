@@ -10,13 +10,13 @@ Features a terminal-themed interactive chat TUI that doubles as a portfolio brow
 - **Location**: Bangladesh 🇧🇩
 - **Spirit animal**: 🦫 The Beaver
 - **Stack**: Rust, Zig, Go, Python
-- **Building**: Calf LLM (AI for institutional memory)
+- **Building**: Fleet (tracks coding agents and their account limits)
 
 ## Projects
 
 | Project | Language | Description |
 |---------|----------|-------------|
-| Zygote | Zig + Java | JDBC to ODBC bridge |
+| Fleet | Rust | Tracks coding agents and their account limits |
 | Spotlight Search | Rust | Windows file/application launcher |
 | Superset Playground | Python/Docker/K8s | Apache Superset deep-dive |
 | AoC in Zig | Zig | Advent of Code solutions |
@@ -25,8 +25,6 @@ Features a terminal-themed interactive chat TUI that doubles as a portfolio brow
 
 ## Ventures
 
-- **Calf** — LLM for institutional memory
-- **গুদাম (Gudam)** — Lightweight data warehouse in Rust
 - **PlugNest** — Go plugin ecosystem
 - **একের ভিতর সব** — STEM EdTech platform
 
