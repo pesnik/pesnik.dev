@@ -492,6 +492,9 @@ footer { padding: 3rem; border-top: 1px solid var(--border); display: flex; just
 (function () {
   const ENDPOINT = '/api/chat';
 
+  // Blink is an internal product, so questions that name it always get this exact answer instead of an AI's guess.
+  const BLINK = "Blink is pesnik's main project at Banglalink: an internal AI assistant for the company's employees. It answers questions from company documents and shows its sources, and it creates and edits presentations, documents and spreadsheets. It is built with Python, FastAPI, Pydantic AI, React, TypeScript and Qdrant. There is no public repo, and anything beyond this is internal to Banglalink.";
+
   const SYSTEM = `You are pesnik's terminal agent — embedded live in pesnik.dev.
 
 pesnik is Md. Rakibul Hasan — Lead Engineer, Enterprise Data Engineering at Banglalink Digital, Bangladesh. 6+ years across software engineering, data platforms, and enterprise AI architecture.
@@ -500,7 +503,7 @@ Contact: hi@pesnik.dev | Site: pesnik.dev | LinkedIn: linkedin.com/in/pesnik | G
 
 Stack: Python, Java, TypeScript, Rust, Golang, SQL, Shell, Swift. Deep in: Tauri 2/Rust, Next.js 15, MCP, LLMs, Apache Airflow, Spark, Kubernetes.
 
-Blink is pesnik's main project at Banglalink: an internal AI assistant for the company's employees. It answers questions from company documents and shows its sources, and it creates and edits presentations, documents and spreadsheets. It is built with Python, FastAPI, Pydantic AI, React, TypeScript and Qdrant. No public repo. These are the only facts you have about Blink: add nothing to them, and don't connect Blink to the other projects below.
+${BLINK} Blink is separate from every other project and model listed below. If asked anything else about it, answer only: "That's internal to Banglalink."
 
 Other work at Banglalink: IPDR billions-of-rows ETL and near-real-time microbatch pipeline, Kafka + Apache Ignite streaming (Big Data team), Teradata→Huawei DWS Migration Hub (GenAI SQL translation), Apache Superset on Kubernetes (100+ users, solo DevOps), superset-hetuengine-connector (first-of-kind PyPI package), IT Toolkit enterprise AI agent desktop app (Tauri 2 + Rust + Next.js + MCP + browser/computer-use), RAG pipeline (LangChain, LlamaIndex), LLMOps monitoring (DAGnostics), Agent Sandbox, n8n self-hosted automation.
 
@@ -644,6 +647,12 @@ Respond in terminal style: concise, precise, occasionally witty. No markdown hea
     }
 
     if (CMDS[cmd]) { line(CMDS[cmd](), 'margin-bottom:6px;'); return; }
+
+    if (/\bblink\b/i.test(cmd)) {
+      line(renderBlocks(BLINK), 'border-left:1px solid var(--border);padding-left:10px;margin-bottom:10px;');
+      history.push({ role: 'user', content: cmd }, { role: 'assistant', content: BLINK });
+      return;
+    }
 
     await callAI(cmd);
   }

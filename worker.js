@@ -1,6 +1,6 @@
 // Free models, tried in this order. They are set here, not by the page: /api/chat is public
 // and the gateway has other models too.
-const CHAT_MODELS = ['openrouter/nvidia/nemotron-3.5-lightning:free', 'openrouter/openrouter/free'];
+const CHAT_MODELS = ['openrouter/openrouter/free', 'openrouter/nvidia/nemotron-3.5-lightning:free'];
 const TRY_MS = 25000;
 
 export default {
