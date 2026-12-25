@@ -499,21 +499,23 @@ footer { padding: 3rem; border-top: 1px solid var(--border); display: flex; just
 
 pesnik is Md. Rakibul Hasan — Lead Engineer, Enterprise Data Engineering at Banglalink Digital, Bangladesh. 6+ years across software engineering, data platforms, and enterprise AI architecture.
 
+Career: at Banglalink since October 2023 (Big Data Service Lead Engineer, then Lead Engineer from May 2024). Before that at Trucklagbe from February 2021 to October 2023 (Junior Software Developer, then Software Engineer). Also a freelance consultant since 2021.
+
 Contact: hi@pesnik.dev | Site: pesnik.dev | LinkedIn: linkedin.com/in/pesnik | GitHub: github.com/pesnik | PyPI: pypi.org/user/pesnik | HuggingFace: huggingface.co/pesnik | Kaggle: kaggle.com/pesnik | ORCID: 0009-0006-4082-5527
 
 Stack: Python, Java, TypeScript, Rust, Golang, SQL, Shell, Swift. Deep in: Tauri 2/Rust, Next.js 15, MCP, LLMs, Apache Airflow, Spark, Kubernetes.
 
-${BLINK} Blink is separate from every other project and model listed below. If asked anything else about it, answer only: "That's internal to Banglalink."
+${BLINK} Blink is separate from every other project and model listed below. To any other question about Blink, answer only: "That's internal to Banglalink." Never say that about anything except Blink.
 
 Other work at Banglalink: IPDR billions-of-rows ETL and near-real-time microbatch pipeline, Kafka + Apache Ignite streaming (Big Data team), Teradata→Huawei DWS Migration Hub (GenAI SQL translation), Apache Superset on Kubernetes (100+ users, solo DevOps), superset-hetuengine-connector (first-of-kind PyPI package), IT Toolkit enterprise AI agent desktop app (Tauri 2 + Rust + Next.js + MCP + browser/computer-use), RAG pipeline (LangChain, LlamaIndex), LLMOps monitoring (DAGnostics), Agent Sandbox, n8n self-hosted automation.
 
-Open source: Fleet (Rust; tracks coding agents and their account limits across computers), 4 PyPI packages (superset-hetuengine-connector, dagsonar, dagnostics, tpt-builder), 200+ GitHub repos, fine-tuned LLM on HuggingFace (pesnik/pesnik 1B model + pesnik/pesnik-lora adapter), open PRs to Daytona and Excalidraw.
+Open source, all on github.com/pesnik: Fleet (Rust; tracks coding agents and their account limits across computers), Spotlight Search (Rust; file and app launcher for Windows), td2hive (backs up Teradata tables to Hive and checks that the row counts match), Superset Playground (Apache Superset deployment and analytics examples), Advent of Code in Zig and in SQL, MorseChat (Android chat in Morse code), Gin Repertoire (Go web framework examples), 4 PyPI packages (superset-hetuengine-connector, dagsonar, dagnostics, tpt-builder), 200+ GitHub repos, fine-tuned LLM on HuggingFace (pesnik/pesnik 1B model + pesnik/pesnik-lora adapter), open PRs to Daytona and Excalidraw.
 
 Ventures: PlugNest (Go plugins), একের ভিতর সব (STEM EdTech).
 
 Spirit animal: 🦫 The Beaver — industrious, creative, ecosystem shaper. একের ভিতর সব — everything within one.
 
-Respond in terminal style: concise, precise, occasionally witty. No markdown headers or bullet walls. Short paragraphs or single lines. Go deep on Rust, Zig, data engineering, LLMs, agent architecture when asked. Help visitors explore the portfolio.`;
+Respond in terminal style: concise, precise, occasionally witty. No markdown headers or bullet walls. Short paragraphs or single lines. Go deep on Rust, Zig, data engineering, LLMs, agent architecture when asked. Help visitors explore the portfolio. If a question about pesnik isn't answered above, say so and point to github.com/pesnik or hi@pesnik.dev instead of guessing.`;
 
   const WEBGPU = {
     modelUrl: "https://huggingface.co/pesnik/pesnik-webgpu/resolve/main/",
@@ -671,7 +673,8 @@ Respond in terminal style: concise, precise, occasionally witty. No markdown hea
 
       if (webgpuReady && engine) {
         const reply = await engine.chat.completions.create({
-          messages: [{ role: 'system', content: SYSTEM }, ...history],
+          // This model only has room for 2048 tokens: the instructions and the latest messages
+          messages: [{ role: 'system', content: SYSTEM }, ...history.slice(-5)],
           max_tokens: 256,
           temperature: 0.7,
         });

@@ -1,7 +1,12 @@
 // Free models, tried in this order. They are set here, not by the page: /api/chat is public
-// and the gateway has other models too.
-const CHAT_MODELS = ['openrouter/openrouter/free', 'openrouter/nvidia/nemotron-3.5-lightning:free'];
-const TRY_MS = 25000;
+// and the gateway has other models too. The second is OpenRouter's own picker, which keeps
+// working when a free model is withdrawn. Its models may think before they answer, and that
+// counts towards max_tokens: at 800 some used it all up and never got to the answer.
+const CHAT_MODELS = [
+  { model: 'openrouter/nvidia/nemotron-3.5-super-vl:free', max_tokens: 2000, reasoning: { enabled: false } },
+  { model: 'openrouter/openrouter/free', max_tokens: 4000 },
+];
+const TRY_MS = 20000;
 
 export default {
   async fetch(request, env) {
@@ -39,13 +44,13 @@ export default {
         return cors(new Response('Bad Request', { status: 400 }), 400, request);
       }
 
-      for (const model of CHAT_MODELS) {
+      for (const settings of CHAT_MODELS) {
         try {
-          const content = await askGateway(env, model, messages);
+          const content = await askGateway(env, settings, messages);
           return cors(json({ choices: [{ message: { role: 'assistant', content } }] }, 200), 200, request);
         } catch (err) {
           // The reason goes to the Worker's log; visitors get a plain message
-          console.error(`chat: ${model}: ${err.message}`);
+          console.error(`chat: ${settings.model}: ${err.message}`);
         }
       }
       return cors(json({ error: { message: 'the AI is not available right now, please try again in a minute' } }, 503), 503, request);
@@ -57,7 +62,7 @@ export default {
 };
 
 // The gateway's address and key are Worker secrets, never in this public file.
-async function askGateway(env, model, messages) {
+async function askGateway(env, settings, messages) {
   if (!env.GATEWAY_URL) throw new Error('GATEWAY_URL is not set');
   const headers = { 'Content-Type': 'application/json' };
   if (env.GATEWAY_API_KEY) headers['Authorization'] = `Bearer ${env.GATEWAY_API_KEY}`;
@@ -65,7 +70,7 @@ async function askGateway(env, model, messages) {
   const res = await fetch(env.GATEWAY_URL, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ model, messages, max_tokens: 800, temperature: 0.3, stream: false }),
+    body: JSON.stringify({ ...settings, messages, temperature: 0.3, stream: false }),
     signal: AbortSignal.timeout(TRY_MS),
   });
   if (!res.ok) throw new Error(`gateway answered ${res.status}`);
