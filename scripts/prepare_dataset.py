@@ -182,7 +182,7 @@ CAREER_HISTORY = [
     {
         "title": "Software Engineer",
         "company": "Trucklagbe",
-        "period": "Jul 2022 – Aug 2023",
+        "period": "Jul 2022 – Oct 2023",
         "desc": (
             "Built API Gateway (Express/Nginx) for 20+ microservices. "
             "Selenium Grid CI/CD pipeline — 60% QA time reduction. "
