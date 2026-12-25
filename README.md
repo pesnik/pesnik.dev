@@ -42,17 +42,21 @@ The hero section features an interactive terminal. Type commands or ask anything
 ~ help             — all commands
 ```
 
-The chat supports markdown rendering (`**bold**`, `` `code` ``, fenced code blocks, links) and uses OpenRouter AI through a Cloudflare Worker proxy.
+The chat supports markdown rendering (`**bold**`, `` `code` ``, fenced code blocks, links). It runs a fine-tuned model in the visitor's browser with WebLLM. Until that model has loaded, or if the browser can't run it, questions go through a Cloudflare Worker to an LLM gateway.
 
 ## Architecture
 
 ```
-index.html  ──→  worker.js (proxy)  ──→  OpenWebUI / OpenRouter API
-                      │
-            Cloudflare Workers + Assets
+index.html  ──→  fine-tuned model in the browser (WebLLM, needs WebGPU)
+     │
+     └── fallback ──→  worker.js (/api/chat)  ──→  LLM gateway
+                              │
+                    Cloudflare Workers + Assets
 ```
 
-API key stays server-side in `worker.js` via `OPENWEBUI_API_KEY` secret.
+The gateway's address stays private in the Worker secret `GATEWAY_URL` (the full chat completions URL). If the gateway requires a key, set `GATEWAY_API_KEY` too. Without `GATEWAY_URL`, only the in-browser model answers.
+
+The WebLLM version in `index.html` is pinned because it has to match the engine file in `WEBGPU.modelLib`. Update both together.
 
 ## Stack
 
@@ -89,7 +93,7 @@ Training runs on Colab free T4 (~20 min, $0). Uses QLoRA (4-bit) with LoRA rank 
 
 ### Architecture change for custom model
 
-Swap the endpoint in `worker.js` and `index.html` from OpenRouter to your HuggingFace Inference Endpoint running the fine-tuned model.
+Point the `GATEWAY_URL` secret, and `CHAT_MODEL` in `worker.js`, at your HuggingFace Inference Endpoint running the fine-tuned model.
 
 ## Deploy
 

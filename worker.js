@@ -1,3 +1,6 @@
+// The model is set here, not by the page: /api/chat is public and the gateway has other models too.
+const CHAT_MODEL = 'openrouter/openrouter/free';
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -27,38 +30,45 @@ export default {
         return cors(new Response('Bad Request', { status: 400 }), 400, request);
       }
 
-      // Forward to OpenWebUI with secret key from env
-      let upstream;
-      try {
-        upstream = await fetch('https://ai.pesnik.dev/api/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${env.OPENWEBUI_API_KEY}`,
-          },
-          body: JSON.stringify(body),
-        });
-      } catch (err) {
-        return cors(
-          new Response(JSON.stringify({ error: err.message }), { status: 502 }),
-          502, request
-        );
+      // Keep the system prompt and the latest turns, and refuse anything oversized
+      const all = Array.isArray(body?.messages) ? body.messages : [];
+      const messages = [...all.slice(0, 1), ...all.slice(1).slice(-12)];
+      if (!messages.length || JSON.stringify(messages).length > 24000) {
+        return cors(new Response('Bad Request', { status: 400 }), 400, request);
       }
 
-      const data = await upstream.text();
-      return cors(
-        new Response(data, {
-          status: upstream.status,
-          headers: { 'Content-Type': 'application/json' },
-        }),
-        upstream.status, request
-      );
+      // Forward to the LLM gateway. Its address and key are Worker secrets, never in this public file.
+      try {
+        if (!env.GATEWAY_URL) throw new Error('GATEWAY_URL is not set');
+        const headers = { 'Content-Type': 'application/json' };
+        if (env.GATEWAY_API_KEY) headers['Authorization'] = `Bearer ${env.GATEWAY_API_KEY}`;
+
+        const upstream = await fetch(env.GATEWAY_URL, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ model: CHAT_MODEL, messages, max_tokens: 800, stream: false }),
+          signal: AbortSignal.timeout(45000),
+        });
+        if (!upstream.ok) throw new Error(`gateway answered ${upstream.status}`);
+
+        const content = (await upstream.json())?.choices?.[0]?.message?.content;
+        if (!content) throw new Error('gateway sent no text');
+        return cors(json({ choices: [{ message: { role: 'assistant', content } }] }, 200), 200, request);
+      } catch (err) {
+        // The reason goes to the Worker's log; visitors get a plain message
+        console.error('chat:', err.message);
+        return cors(json({ error: { message: 'the AI is not available right now, please try again in a minute' } }, 503), 503, request);
+      }
     }
 
     // ── Everything else → static assets ───────────────────────────────────
     return env.ASSETS.fetch(request);
   },
 };
+
+function json(data, status) {
+  return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
+}
 
 function cors(response, status, request) {
   const origin = request.headers.get('Origin') || '';
